@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener - Privacy First</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🔗 URL Shortener</h1>
+                <p class="tagline">Privacy-focused link shortening</p>
+            </div>
+            <div class="nav-actions" id="navActions">
+                <button class="btn btn-secondary" id="loginBtn">Login</button>
+                <button class="btn btn-primary" id="registerBtn">Register</button>
+            </div>
+            <div class="nav-user hidden" id="navUser">
+                <span id="userName"></span>
+                <button class="btn btn-secondary" id="myUrlsBtn">My URLs</button>
+                <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home View -->
+        <div id="homeView" class="view">
+            <section class="hero">
+                <h2>Shorten Your URLs with Privacy</h2>
+                <p>Create short links anonymously or track analytics with an account</p>
+            </section>
+
+            <section class="url-shortener">
+                <div class="input-group">
+                    <input type="url" id="originalUrl" placeholder="Enter your long URL here..." required>
+                    <button class="btn btn-primary" id="shortenBtn">Shorten</button>
+                </div>
+                <div id="result" class="result hidden">
+                    <div class="result-content">
+                        <p class="result-label">Your shortened URL:</p>
+                        <div class="short-url-display">
+                            <input type="text" id="shortUrl" readonly>
+                            <button class="btn btn-secondary" id="copyBtn">Copy</button>
+                        </div>
+                        <a href="#" id="viewAnalyticsLink" class="analytics-link">View Analytics</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>No personal data collection. Create links anonymously.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analytics</h3>
+                    <p>Track clicks and referrers with an account.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast & Simple</h3>
+                    <p>Quick link generation with no complications.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Login View -->
+        <div id="loginView" class="view hidden">
+            <div class="auth-container">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    <p class="form-footer">
+                        Don't have an account? <a href="#" id="switchToRegister">Register</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register View -->
+        <div id="registerView" class="view hidden">
+            <div class="auth-container">
+                <h2>Register</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Register</button>
+                    <p class="form-footer">
+                        Already have an account? <a href="#" id="switchToLogin">Login</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- My URLs View -->
+        <div id="myUrlsView" class="view hidden">
+            <div class="urls-container">
+                <div class="urls-header">
+                    <h2>My URLs</h2>
+                    <button class="btn btn-secondary" id="backToHomeBtn">Back to Home</button>
+                </div>
+                <div id="urlsList" class="urls-list"></div>
+            </div>
+        </div>
+
+        <!-- Analytics View -->
+        <div id="analyticsView" class="view hidden">
+            <div class="analytics-container">
+                <div class="analytics-header">
+                    <h2>URL Analytics</h2>
+                    <button class="btn btn-secondary" id="backFromAnalyticsBtn">Back</button>
+                </div>
+                <div id="analyticsContent"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 URL Shortener. Privacy-focused and simple.</p>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification hidden"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

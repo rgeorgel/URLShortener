@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  urlshortener:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: urlshortener
+    ports:
+      - "8091:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/urlshortener.db
+    restart: unless-stopped

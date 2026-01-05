@@ -1,0 +1,38 @@
+# Build outputs
+bin/
+obj/
+publish/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+data/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+
+# Logs
+logs/
+*.log
+
+# Docker volumes
+docker-compose.override.yml
